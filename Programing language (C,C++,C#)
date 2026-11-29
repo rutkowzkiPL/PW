@@ -1,1 +1,24 @@
+(zjazd do czwartego )
+
+
+## Active Recall — Zliczanie znaków, priorytety i tablice w C
+
+1. **Jak sprawdzić, czy znak `c` jest małą literą, i zwiększyć licznik `nml`?**
+   `if (c >= 'a' && c <= 'z') nml++;` (używamy `&&`, bo znak musi mieścić się w przedziale od `'a'` do `'z'` jednocześnie).
+
+2. **Jak sprawdzić, czy znak `c` jest znakiem białym (spacja, tabulacja, nowy wiersz), i zwiększyć `nb`?**
+   `if (c == ' ' || c == '\t' || c == '\n') nb++;` (używamy `||`, bo jedna zmienna nie może mieć trzech różnych wartości naraz).
+
+3. **Dlaczego pętla `while (c = getchar() != EOF) putchar(c);` nie wypisuje wpisanych liter?**
+   Operator porównania `!=` ma wyższy priorytet niż przypisanie `=`. Najpierw wykonywane jest sprawdzenie `getchar() != EOF` (zwracające prawdę `1`), więc do `c` trafia liczba `1` zamiast kodu litery, a `putchar(c)` wypisuje niewidoczny znak sterujący ASCII `1` (`SOH`). Poprawny zapis wymaga nawiasów: `while ((c = getchar()) != EOF)`.
+
+4. **Co robi `zliczanieCyfr[c - '0']++` dla znaku `'7'` i ile wynosi `sizeof(zliczanieCyfr) / sizeof(int)`?**
+   Odejmuje kod ASCII zera od kodu siódemki (`55 - 48 = 7`) i zwiększa o `1` element `zliczanieCyfr[7]` (czyli 8. element tablicy, bo indeksowanie w C startuje od `0`). Wyrażenie `sizeof(zliczanieCyfr) / sizeof(int)` dzieli rozmiar całej 10-elementowej tablicy w bajtach (`40`) przez rozmiar jednego `int`-a (`4`), zwracając dynamicznie liczbę elementów tablicy (`10`).
+
+---
+
+### Error Log (pułapki do pilnowania na wejściówce)
+* **Przecinek zamiast `&&` w `if`:** zapis `c >= 'a', c <= 'z'` kompiluje się bez błędu, ale ignoruje lewy warunek i sprawdza tylko prawy.
+* **Pojedynczy plus zamiast inkrementacji:** `+nml;` nie zmienia wartości zmiennej w pamięci — licznik podbija dopiero `++nml;` lub `nml++;`.
+* **Mylenie pozycji z indeksem tablicy:** indeks `[7]` to 8. element tablicy, ale do nawiasu kwadratowego wpisujemy bezpośrednio wynik odejmowania `c - '0'` (`7`), a nie numer elementu liczony od jedynki.
 
